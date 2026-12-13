@@ -1,4 +1,4 @@
-name: PHPStan
+name: Code style
 
 on:
   push:
@@ -28,16 +28,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  phpstan:
-    name: PHPStan (PHP ${{ matrix.php-version }})
+  php-cs-fixer:
+    name: PHP CS Fixer
     runs-on: ubuntu-latest
     permissions:
       contents: read
-
-    strategy:
-      fail-fast: false
-      matrix:
-        php-version: ["7.4", "8.6"]
 
     steps:
       - name: Checkout code
@@ -48,8 +43,14 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
         with:
-          php-version: ${{ matrix.php-version }}
-          extensions: mbstring, pdo, pdo_mysql
+          php-version: "7.4"
+          extensions: mbstring
+          tools: cs2pr
 
-      - name: Run PHPStan
-        run: ./vendor/bin/phpstan --no-progress
+      - name: Run PHP CS Fixer
+        id: php-cs-fixer
+        run: ./vendor/bin/php-cs-fixer check --diff
+
+      - name: Annotate PHP CS Fixer violations
+        if: failure() && steps.php-cs-fixer.outcome == 'failure'
+        run: ./vendor/bin/php-cs-fixer check --format=checkstyle | cs2pr
