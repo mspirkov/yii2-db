@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup
-        uses: $/.github/actions/setup
+        uses: ./.github/actions/setup
         with:
           php-version: ${{ matrix.php-version }}
           extensions: mbstring, pdo, pdo_mysql
