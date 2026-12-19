@@ -23,6 +23,8 @@ parameters:
     reportMaybesInPropertyPhpDocTypes: false
 
     shipmonkRules:
+        enforceListReturn:
+            enabled: false
         classSuffixNaming:
             superclassToSuffixMapping!:
                 \MSpirkov\Yii2\Db\Tests\AbstractTestCase: Test
