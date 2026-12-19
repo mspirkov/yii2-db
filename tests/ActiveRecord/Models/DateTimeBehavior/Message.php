@@ -20,9 +20,6 @@ final class Message extends ActiveRecord
         return '{{messages}}';
     }
 
-    /**
-     * @return list<class-string|array{class: class-string, ...}>
-     */
     public function behaviors(): array
     {
         return [

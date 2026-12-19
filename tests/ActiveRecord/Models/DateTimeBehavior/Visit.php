@@ -19,9 +19,6 @@ final class Visit extends ActiveRecord
         return '{{visits}}';
     }
 
-    /**
-     * @return list<class-string|array{class: class-string, ...}>
-     */
     public function behaviors(): array
     {
         return [
