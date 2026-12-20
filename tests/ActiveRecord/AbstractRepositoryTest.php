@@ -14,10 +14,13 @@ use MSpirkov\Yii2\Db\Tests\ActiveRecord\Repositories\CityRepository;
 use MSpirkov\Yii2\Db\Tests\ActiveRecord\Repositories\CustomerRepository;
 use MSpirkov\Yii2\Db\Tests\ActiveRecord\Repositories\OrderRepository;
 use MSpirkov\Yii2\Db\Tests\ActiveRecord\Repositories\PaymentSystemRepository;
+use yii\base\InvalidArgumentException;
 use yii\db\Exception as DbException;
 
 final class AbstractRepositoryTest extends AbstractTestCase
 {
+    private const NON_EXISTENT_CUSTOMER_ID = PHP_INT_MAX;
+
     private const NON_EXISTENT_CUSTOMER_EMAIL = 'nonexistent@gmail.com';
 
     private CustomerRepository $customerRepository;
@@ -62,7 +65,7 @@ final class AbstractRepositoryTest extends AbstractTestCase
     {
         $result = $this->customerRepository->findOneWith(
             ['email' => self::NON_EXISTENT_CUSTOMER_EMAIL],
-            'order'
+            'orders'
         );
 
         self::assertNull($result);
@@ -86,7 +89,50 @@ final class AbstractRepositoryTest extends AbstractTestCase
         self::assertSame($customer->name, $result->name);
         self::assertTrue($result->isRelationPopulated('orders'));
         self::assertCount(1, $result->orders);
-        self::assertSame($order->customer_id, $customer->id);
+        self::assertSame($order->id, $result->orders[0]->id);
+    }
+
+    public function testFindOneWithByPrimaryKey(): void
+    {
+        $customer1 = new Customer();
+        $customer1->email = 'testfindonewithbypk1@gmail.com';
+        $customer1->name = 'Test find one with by PK 1';
+        $customer1->save();
+
+        $customer2 = new Customer();
+        $customer2->email = 'testfindonewithbypk2@gmail.com';
+        $customer2->name = 'Test find one with by PK 2';
+        $customer2->save();
+
+        $order = new Order();
+        $order->customer_id = $customer2->id;
+        $order->save();
+
+        $result = $this->customerRepository->findOneWith($customer2->id, 'orders');
+
+        self::assertNotNull($result);
+        self::assertSame($customer2->id, $result->id);
+        self::assertTrue($result->isRelationPopulated('orders'));
+        self::assertCount(1, $result->orders);
+        self::assertSame($order->id, $result->orders[0]->id);
+    }
+
+    public function testFindOneWithByNonExistentPrimaryKey(): void
+    {
+        $customer = new Customer();
+        $customer->email = 'testfindonewithbynonexistentpk@gmail.com';
+        $customer->name = 'Test find one with by non-existent PK';
+        $customer->save();
+
+        $result = $this->customerRepository->findOneWith(self::NON_EXISTENT_CUSTOMER_ID, 'orders');
+
+        self::assertNull($result);
+    }
+
+    public function testFindOneWithByUnknownColumn(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->customerRepository->findOneWith(['unknown_column' => 1], 'orders');
     }
 
     public function testFindAllByNonExistentCustomerEmail(): void
@@ -204,7 +250,7 @@ final class AbstractRepositoryTest extends AbstractTestCase
         $order2->save();
 
         $result = $this->customerRepository->findAllWith(
-            ['in', 'id', [$customer1->id, $customer2->id]],
+            ['id' => [$customer1->id, $customer2->id]],
             'orders'
         );
 
@@ -223,6 +269,36 @@ final class AbstractRepositoryTest extends AbstractTestCase
         self::assertSame($customer2->id, $result[1]->id);
         self::assertTrue($result[1]->isRelationPopulated('orders'));
         self::assertCount(0, $result[1]->orders);
+    }
+
+    public function testFindAllWithByPrimaryKeys(): void
+    {
+        $customer1 = new Customer();
+        $customer1->name = 'Test find all with by PKs 1';
+        $customer1->email = 'testfindallwithbypks1@gmail.com';
+        $customer1->save();
+
+        $customer2 = new Customer();
+        $customer2->name = 'Test find all with by PKs 2';
+        $customer2->email = 'testfindallwithbypks2@gmail.com';
+        $customer2->save();
+
+        $order = new Order();
+        $order->customer_id = $customer2->id;
+        $order->save();
+
+        $result = $this->customerRepository->findAllWith([$customer1->id, $customer2->id], 'orders');
+
+        self::assertCount(2, $result);
+
+        self::assertSame($customer1->id, $result[0]->id);
+        self::assertTrue($result[0]->isRelationPopulated('orders'));
+        self::assertCount(0, $result[0]->orders);
+
+        self::assertSame($customer2->id, $result[1]->id);
+        self::assertTrue($result[1]->isRelationPopulated('orders'));
+        self::assertCount(1, $result[1]->orders);
+        self::assertSame($order->id, $result[1]->orders[0]->id);
     }
 
     public function testSaveInvalidCustomerWithoutValidation(): void
