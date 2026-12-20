@@ -10,8 +10,6 @@ use yii\base\InvalidConfigException;
 use yii\db\ActiveRecord;
 use yii\db\ActiveQueryTrait;
 use yii\db\BaseActiveRecord;
-use yii\db\ExpressionInterface;
-use yii\db\Query;
 use yii\db\TableSchema;
 
 /**
@@ -36,8 +34,10 @@ interface RepositoryInterface
      * Finds a single ActiveRecord model based on the provided condition and eager loads
      * the specified relations.
      *
-     * @param string|array<array-key, mixed>|ExpressionInterface $condition The condition
-     * to search for. See {@see Query::where()} for more information.
+     * @param mixed $condition The condition to search for. It is interpreted in the same way
+     * as in {@see RepositoryInterface::findOne()}: this can be a scalar value (e.g., primary key),
+     * an array, or an `ExpressionInterface` object. See {@see BaseActiveRecord::findOne()} for
+     * more information.
      * @param string|array<array-key, mixed> $with The relations to eager load. This can
      * be a single relation name or an array. See {@see ActiveQueryTrait::with()} for
      * more information.
@@ -63,8 +63,10 @@ interface RepositoryInterface
      * Finds all ActiveRecord models based on the provided condition and eager loads
      * the specified relations.
      *
-     * @param string|array<array-key, mixed>|ExpressionInterface|null $condition The condition
-     * to search for. See {@see Query::where()} for more information.
+     * @param mixed $condition The condition to search for. It is interpreted in the same way
+     * as in {@see RepositoryInterface::findAll()}: this can be a scalar value (e.g., primary key),
+     * an array, or an `ExpressionInterface` object. See {@see BaseActiveRecord::findAll()} for
+     * more information.
      *
      * Note: If null, all models are returned.
      * @param string|array<array-key, mixed> $with The relations to eager load. This can

@@ -62,7 +62,13 @@ abstract class AbstractRepository implements RepositoryInterface
 
     public function findOneWith($condition, $with): ?ActiveRecord
     {
-        return $this->find()->with($with)->where($condition)->one();
+        $model = $this->findOne($condition);
+
+        if ($model !== null) {
+            $model->loadRelations($with);
+        }
+
+        return $model;
     }
 
     public function findAll($condition = null): array
@@ -72,13 +78,10 @@ abstract class AbstractRepository implements RepositoryInterface
 
     public function findAllWith($condition, $with): array
     {
-        $query = $this->find()->with($with);
+        $models = $this->findAll($condition);
+        $this->modelClass::loadRelationsFor($models, $with);
 
-        if ($condition !== null) {
-            $query->where($condition);
-        }
-
-        return $query->all();
+        return $models;
     }
 
     public function save(ActiveRecord $model, bool $runValidation = true, ?array $attributeNames = null): bool
