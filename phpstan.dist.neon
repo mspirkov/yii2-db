@@ -80,6 +80,6 @@ parameters:
 
         # We intentionally throw exceptions there.
         -
-            message: '#^Throwing checked exception Exception in closure\!$#'
-            count: 3
+            message: '#^Throwing checked exception (Exception|RuntimeException|yii\\db\\Exception) in closure\!$#'
+            count: 6
             path: tests/TransactionManagerTest.php
