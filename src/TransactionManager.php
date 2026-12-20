@@ -59,17 +59,9 @@ final class TransactionManager implements TransactionManagerInterface
 
     public function wrap(callable $function, ?string $isolationLevel = null)
     {
-        $transaction = $this->connection->beginTransaction($isolationLevel);
-
-        try {
-            $result = $function();
-            $transaction->commit();
-
-            return $result;
-        } catch (Throwable $e) {
-            $transaction->rollBack();
-
-            throw $e;
-        }
+        // `Connection::transaction()` keeps the original exception if the rollback fails and does not
+        // commit a transaction that the callable has already finished. The closure is needed because
+        // it passes the connection to the callback, while `$function` takes no arguments.
+        return $this->connection->transaction(static fn() => $function(), $isolationLevel);
     }
 }
