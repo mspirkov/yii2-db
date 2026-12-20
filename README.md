@@ -239,8 +239,7 @@ It provides two main methods:
 - `safeWrap` - executes a callable within a transaction, safely handling exceptions and logging them.
 - `wrap` - executes a callable within a transaction.
 
-`safeWrap` returns `false` if an exception occurs. If the callable itself can return `false`, use `wrap`
-instead, since the two cases cannot be told apart.
+Note that `safeWrap` returns `false` both when an exception occurs and when the callable itself returns `false`.
 
 #### Usage example
 
