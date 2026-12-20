@@ -22,6 +22,22 @@ use Yii;
  * you may configure the {@see DateTimeBehavior::$createdAtAttribute}, {@see DateTimeBehavior::$updatedAtAttribute}
  * and {@see DateTimeBehavior::$value} properties like the following:
  *
+ * ```php
+ * use yii\db\Expression;
+ *
+ * public function behaviors(): array
+ * {
+ *     return [
+ *         [
+ *             'class' => DateTimeBehavior::class,
+ *             'createdAtAttribute' => 'create_time',
+ *             'updatedAtAttribute' => 'update_time',
+ *             'value' => new Expression('NOW()'),
+ *         ],
+ *     ];
+ * }
+ * ```
+ *
  * @author Maksim Spirkov <spirkov.2001@mail.ru>
  *
  * @template T of BaseActiveRecord = BaseActiveRecord

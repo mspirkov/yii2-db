@@ -30,7 +30,7 @@ php composer.phar require mspirkov/yii2-db
 or add
 
 ```json
-"mspirkov/yii2-db": "^0.3"
+"mspirkov/yii2-db": "^1.0"
 ```
 
 to the `require` section of your `composer.json` file.
@@ -63,6 +63,10 @@ It also has several additional methods:
 - `getTableSchema` - returns the schema information of the DB table associated with current ActiveRecord class.
 - `find` - creates and returns a new ActiveQuery instance for the current ActiveRecord model.
 
+The condition in `findOneWith` and `findAllWith` is interpreted in the same way as in `findOne` and `findAll`:
+a scalar value or a list of values is a primary key, and an associative array is a hash condition whose keys
+must be column names. For other conditions, add a method to your repository and build the query with `find`.
+
 This way, you can separate the logic of executing queries from the ActiveRecord models themselves. This will make your ActiveRecord models thinner and simpler. It will also make testing easier, as you can mock the methods for working with the database.
 
 #### Usage example
@@ -80,7 +84,7 @@ interface ProductRepositoryInterface extends RepositoryInterface
     /**
      * @return Product[]
      */
-    public function findForMainPage(int $limit): array
+    public function findForMainPage(int $limit): array;
 }
 ```
 
@@ -140,7 +144,7 @@ final readonly class MainService
      *     products: Product[],
      * }
      */
-    public function getMainData(int $id): array
+    public function getMainData(): array
     {
         $products = $this->productRepository->findForMainPage(self::PRODUCTS_LIMIT);
 
@@ -184,7 +188,10 @@ final class Message extends ActiveRecord
 
 By default, this behavior will fill the `created_at` attribute with the date and time when the associated
 AR object is being inserted; it will fill the `updated_at` attribute with the date and time when the AR object
-is being updated. The date and time are determined relative to `$timeZone`.
+is being updated. Unlike Yii's `TimestampBehavior`, `updated_at` is not filled on insert.
+
+The date and time are determined relative to `$timeZone`. If it is not set, the application time zone
+(`Yii::$app->timeZone`) is used.
 
 If your attribute names are different or you want to use a different way of calculating the timestamp,
 you may configure the `$createdAtAttribute`, `$updatedAtAttribute` and `$value` properties like the following:
@@ -231,6 +238,9 @@ It provides two main methods:
 
 - `safeWrap` - executes a callable within a transaction, safely handling exceptions and logging them.
 - `wrap` - executes a callable within a transaction.
+
+`safeWrap` returns `false` if an exception occurs. If the callable itself can return `false`, use `wrap`
+instead, since the two cases cannot be told apart.
 
 #### Usage example
 
