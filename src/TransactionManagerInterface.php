@@ -18,6 +18,8 @@ interface TransactionManagerInterface
      * This method attempts to execute the provided callable within a database transaction. If an
      * exception occurs, the transaction is rolled back, and the exception is caught and logged.
      *
+     * Note: `false` is also returned if the callable itself returns `false`.
+     *
      * @template T
      *
      * @param callable(): T $function The callable to execute within the transaction.
