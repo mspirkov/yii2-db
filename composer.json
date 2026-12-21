@@ -39,7 +39,7 @@
         "spaze/phpstan-disallowed-calls": "^4.15",
         "ergebnis/phpstan-rules": "^2.19",
         "kubawerlos/php-cs-fixer-custom-fixers": "^3.37",
-        "mspirkov/yii2-phpstan": "^0.24.0",
+        "mspirkov/yii2-phpstan": "^1.0",
         "mspirkov/yii2-rector": "^0.2.4",
         "shipmonk/composer-dependency-analyser": "^1.8"
     },
