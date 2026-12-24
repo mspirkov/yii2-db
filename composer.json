@@ -1,11 +1,14 @@
 {
     "name": "mspirkov/yii2-db",
-    "description": "Yii2 DB extension.",
+    "description": "Yii2 DB extension: repository pattern for ActiveRecord, transaction manager and date/time behavior",
     "keywords": [
         "yii",
         "yii2",
         "db",
-        "active record"
+        "active record",
+        "repository",
+        "transaction",
+        "behavior"
     ],
     "type": "library",
     "license": "MIT",
