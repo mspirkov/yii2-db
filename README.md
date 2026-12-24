@@ -1,9 +1,6 @@
-<p align="center">
-    <a href="https://github.com/yiisoft" target="_blank">
-        <img alt="Yii Framework" src="https://avatars0.githubusercontent.com/u/993323" height="100px">
-    </a>
-    <h1 align="center">Yii2 DB Extension</h1>
-</p>
+<img alt="Yii2 DB Extension" src="https://github.com/user-attachments/assets/e8f6ee30-4f85-4714-a2d7-7ccc8bb7110f" />
+
+# Yii2 DB Extension
 
 [Yii2](https://github.com/yiisoft/yii2) extension for working with databases: a base repository class for ActiveRecord models, a transaction manager, and a behavior that fills date and time attributes.
 
