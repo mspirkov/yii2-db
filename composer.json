@@ -37,7 +37,7 @@
         "phpstan/phpstan-strict-rules": "^2.1",
         "shipmonk/phpstan-rules": "^4.3",
         "spaze/phpstan-disallowed-calls": "^4.15",
-        "ergebnis/phpstan-rules": "^2.19",
+        "ergebnis/phpstan-rules": "^2.20",
         "kubawerlos/php-cs-fixer-custom-fixers": "^3.37",
         "mspirkov/yii2-phpstan": "^1.0",
         "mspirkov/yii2-rector": "^1.0",
