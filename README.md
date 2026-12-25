@@ -1,4 +1,4 @@
-<img alt="Yii2 DB Extension" src="https://github.com/user-attachments/assets/d805a7ca-838d-415a-9965-ca0766e59f44" />
+<img alt="Yii2 DB Extension" src="https://github.com/user-attachments/assets/c9bf0008-5e55-44b9-ad99-d9b5d588fe4e" />
 
 # Yii2 DB Extension
 
