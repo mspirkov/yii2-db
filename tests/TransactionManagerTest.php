@@ -133,7 +133,6 @@ final class TransactionManagerTest extends AbstractTestCase
     {
         $customerName = 'Test2';
 
-        /** @var bool $transactionResult */
         $transactionResult = $this->transactionManager->safeWrap(function () use ($customerName): bool {
             $this->executeCommand(
                 "INSERT INTO `customers` (email, name) VALUES ('testsafewrap1@gmail.com', '{$customerName}')"
@@ -189,7 +188,6 @@ final class TransactionManagerTest extends AbstractTestCase
             Yii::warning($e);
         };
 
-        /** @var bool $transactionResult */
         $transactionResult = $this->transactionManager->safeWrap(
             function () use ($customerName): bool {
                 $this->executeCommand(
