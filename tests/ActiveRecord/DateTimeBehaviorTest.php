@@ -44,7 +44,6 @@ final class DateTimeBehaviorTest extends AbstractTestCase
 
         $timeAfterUpdating = time();
 
-        /** @var string|null $updatedAt */
         $updatedAt = $message->updated_at;
         self::assertIsString($updatedAt);
 
@@ -85,7 +84,6 @@ final class DateTimeBehaviorTest extends AbstractTestCase
 
         $timeAfterUpdating = time();
 
-        /** @var string|null $updatedAt */
         $updatedAt = $message->updated_at;
         self::assertIsString($updatedAt);
 
